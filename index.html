@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bem Barato Ofertas</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:var(--tg-theme-bg-color,#fff8ec);--card:var(--tg-theme-secondary-bg-color,#ffffff);--txt:var(--tg-theme-text-color,#2b2118);--mut:var(--tg-theme-hint-color,#8a7a68);--acc:#e8590c;--acc2:#f08c00;--ok:#2b8a3e}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:28px}
+header{background:linear-gradient(135deg,#e8590c,#f08c00);color:#fff;padding:22px 18px 18px;border-radius:0 0 22px 22px}
+header h1{font-size:27px;letter-spacing:-.5px}
+header p{font-size:14px;opacity:.95;margin-top:4px}
+.busca{margin:14px 14px 0}
+.busca input{width:100%;padding:13px 16px;border:2px solid #f3d9b8;border-radius:14px;font-size:16px;background:var(--card);color:var(--txt);outline:none}
+.filtros{display:flex;gap:8px;padding:14px;overflow-x:auto;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:2px solid #f3d9b8;background:var(--card);color:var(--txt);padding:9px 15px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
+.card{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(120,70,0,.10);display:flex;flex-direction:column}
+.emoji{font-size:52px;text-align:center;background:linear-gradient(160deg,#fff3e0,#ffe3c2);border-radius:14px;padding:16px 0;margin-bottom:10px;position:relative}
+.off{position:absolute;top:8px;right:8px;background:#c92a2a;color:#fff;font-size:12px;font-weight:800;padding:4px 8px;border-radius:999px}
+.nome{font-size:14.5px;font-weight:700;line-height:1.3;min-height:38px}
+.loja{font-size:12px;color:var(--mut);margin:5px 0}
+.era{font-size:13px;color:var(--mut);text-decoration:line-through}
+.preco{font-size:22px;font-weight:900;color:var(--ok);letter-spacing:-.5px}
+.nota{font-size:11.5px;color:var(--mut);margin-top:4px;line-height:1.35}
+.btn{margin-top:auto;padding-top:12px}
+.btn a{display:block;text-align:center;background:linear-gradient(135deg,#e8590c,#f08c00);color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:12px;border-radius:12px}
+.vazio{grid-column:1/-1;text-align:center;color:var(--mut);padding:36px 10px;font-size:15px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:22px 24px 0;line-height:1.5}
+footer a{color:var(--acc);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛒 Bem Barato Ofertas</h1>
+  <p>Achadinhos baratos de verdade, todo dia 🔥</p>
+</header>
+
+<div class="busca"><input id="q" type="search" placeholder="🔍 Buscar achadinho... (ex.: fone, cozinha)"></div>
+
+<div class="filtros" id="filtros">
+  <button class="chip on" data-f="tudo">🔥 Tudo</button>
+  <button class="chip" data-f="cozinha">🍳 Cozinha</button>
+  <button class="chip" data-f="beleza">💄 Beleza</button>
+  <button class="chip" data-f="baratinho">💸 Abaixo de R$ 50</button>
+</div>
+
+<main class="grade" id="grade"></main>
+
+<footer>
+  Preço pode mudar na loja — vale o valor na hora da compra.<br>
+  📢 Recebe oferta todo dia no canal: <a href="https://t.me/bembarato_ofertas">t.me/bembarato_ofertas</a>
+</footer>
+
+<script>
+// ===== OFERTAS (atualizar aqui quando trocar a leva) =====
+var OFERTAS=[
+ {e:"🍟",cat:["cozinha"],nome:"Air Fryer Britânia 4,2L Dura Mais 1500W BFR38",loja:"Shopee",preco:199.41,era:null,nota:"Confira a voltagem (127V ou 220V) no anúncio.",url:"https://shopee.com.br/product/811879342/20199206047?utm_medium=affiliates&utm_source=an_18369900793&utm_content=bembarato----"},
+ {e:"🌀",cat:["casa"],nome:"Ventilador de mesa Arno Essential 40cm, 6 pás",loja:"Mercado Livre",preco:239.00,era:null,prefixo:"a partir de",nota:"Confira a voltagem e o valor exato no anúncio.",url:"https://www.mercadolivre.com.br/ventilador-de-mesa-arno-essential-40cm-6-pas/p/MLB56337988?matt_word=gosteicomprei&matt_tool=97111708"},
+ {e:"🎧",cat:["tech"],nome:"Fone Bluetooth INOVA dobrável — cancelamento de ruído, 26h",loja:"Shopee",preco:59.98,era:157.84,nota:"",url:"https://shopee.com.br/product/1339065761/23099191124?utm_medium=affiliates&utm_source=an_18369900793&utm_content=bembarato----"},
+ {e:"🧄",cat:["cozinha"],nome:"Mini processador 250ml — pica alho, cebola e temperos",loja:"Shopee",preco:22.99,era:null,nota:"",url:"https://shopee.com.br/product/1003085235/18996959926?utm_medium=affiliates&utm_source=an_18369900793&utm_content=bembarato----"},
+ {e:"🧽",cat:["cozinha","casa"],nome:"Escova de limpeza multiuso com dispenser de sabão",loja:"Shopee",preco:10.00,era:null,nota:"Nota 4,9 — mais de 30 mil vendidos.",url:"https://shopee.com.br/product/1252070618/22798000771?utm_medium=affiliates&utm_source=an_18369900793&utm_content=bembarato----"},
+ {e:"💤",cat:["beleza"],nome:"Kit 2 Toucas de Cetim Feminina Anti-Frizz — dormir sem frizz",loja:"Mercado Livre",preco:32.90,era:null,nota:"",url:"https://produto.mercadolivre.com.br/MLB-8233234568-kit-2-toucas-cetim-feminina-dormir-anti-frizz-faixa-rosa-_JM?matt_word=gosteicomprei&matt_tool=97111708"},
+ {e:"🎧",cat:["tech"],nome:"Fone Bluetooth soundcore P30i (Anker) — cancelamento de ruído",loja:"Mercado Livre",preco:209.00,era:null,nota:"Ou 6x de R$ 34,83.",url:"https://www.mercadolivre.com.br/fone-de-ouvido-bluetooth-54-soundcore-p30i-da-anker-cancelamento-de-ruido-adaptativo-graves-poderosos-45h-de-reproducao-estojo-2-em-1-com-suporte-para-celular-ip54-fone-sem-fio-tws-preto/p/MLB38176139?matt_word=gosteicomprei&matt_tool=97111708"},
+ {e:"⌚",cat:["tech"],nome:"Smartwatch QCY GT S8 Bluetooth — corrida e treinos, IPX8",loja:"Shopee",preco:219.00,era:347.62,nota:"",url:"https://shopee.com.br/product/1790623928/58209068164?utm_medium=affiliates&utm_source=an_18369900793&utm_content=bembarato----"}
+];
+var tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){tg.ready();tg.expand();}
+function brl(v){return "R$ "+v.toFixed(2).replace(".",",");}
+var filtro="tudo";
+function render(){
+  var q=document.getElementById("q").value.toLowerCase().trim();
+  var sel=OFERTAS.filter(function(o){
+    var okF=filtro==="tudo"||(filtro==="baratinho"?o.preco<50:o.cat.indexOf(filtro)>=0);
+    var okQ=!q||(o.nome+" "+o.loja+" "+o.cat.join(" ")).toLowerCase().indexOf(q)>=0;
+    return okF&&okQ;
+  });
+  var g=document.getElementById("grade");
+  if(!sel.length){g.innerHTML='<div class="vazio">Nenhum achadinho aqui 😕<br>Toca em 🔥 Tudo pra ver todas as ofertas.</div>';return;}
+  g.innerHTML=sel.map(function(o){
+    var off=o.era?Math.round((1-o.preco/o.era)*100):0;
+    return '<article class="card"><div class="emoji">'+o.e+(off?'<span class="off">-'+off+'%</span>':'')+'</div>'
+      +'<div class="nome">'+o.nome+'</div><div class="loja">Loja: '+o.loja+'</div>'
+      +(o.era?'<div class="era">'+brl(o.era)+'</div>':'')
+      +(o.prefixo?'<div class="nota">'+o.prefixo+'</div>':'')
+      +'<div class="preco">'+brl(o.preco)+'</div>'
+      +(o.nota?'<div class="nota">'+o.nota+'</div>':'')
+      +'<div class="btn"><a href="'+o.url+'" target="_blank" rel="noopener">👉 Pegar oferta</a></div></article>';
+  }).join("");
+  // dentro do Telegram, abrir o link da loja fora do mini-app
+  if(tg&&tg.openLink){
+    var links=g.querySelectorAll("a");
+    for(var i=0;i<links.length;i++){(function(a){a.addEventListener("click",function(ev){ev.preventDefault();tg.openLink(a.href);});})(links[i]);}
+  }
+}
+document.getElementById("filtros").addEventListener("click",function(ev){
+  var b=ev.target.closest(".chip");if(!b)return;
+  var chips=document.querySelectorAll(".chip");
+  for(var i=0;i<chips.length;i++)chips[i].classList.remove("on");
+  b.classList.add("on");filtro=b.getAttribute("data-f");render();
+});
+document.getElementById("q").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
