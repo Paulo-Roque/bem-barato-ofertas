@@ -48,6 +48,7 @@ footer a{color:var(--acc);font-weight:700;text-decoration:none}
   <button class="chip on" data-f="tudo">🔥 Tudo</button>
   <button class="chip" data-f="cozinha">🍳 Cozinha</button>
   <button class="chip" data-f="beleza">💄 Beleza</button>
+  <button class="chip" data-f="casa">🏠 Casa</button>
   <button class="chip" data-f="baratinho">💸 Abaixo de R$ 50</button>
 </div>
 
@@ -61,14 +62,14 @@ footer a{color:var(--acc);font-weight:700;text-decoration:none}
 <script>
 // ===== OFERTAS (atualizar aqui quando trocar a leva) =====
 var OFERTAS=[
- {e:"🍟",img:"img/airfryer.svg",cat:["cozinha"],nome:"Air Fryer Britânia 4,2L Dura Mais 1500W BFR38",loja:"Shopee",preco:199.41,era:null,nota:"Confira a voltagem (127V ou 220V) no anúncio.",url:"https://shopee.com.br/product/811879342/20199206047?utm_medium=affiliates&utm_source=an_18369900793&utm_content=bembarato----"},
- {e:"🌀",img:"img/ventilador.svg",cat:["casa"],nome:"Ventilador de mesa Arno Essential 40cm, 6 pás",loja:"Mercado Livre",preco:239.00,era:null,prefixo:"a partir de",nota:"Confira a voltagem e o valor exato no anúncio.",url:"https://www.mercadolivre.com.br/ventilador-de-mesa-arno-essential-40cm-6-pas/p/MLB56337988?matt_word=gosteicomprei&matt_tool=97111708"},
- {e:"🎧",img:"img/fone-inova.svg",cat:["tech"],nome:"Fone Bluetooth INOVA dobrável — cancelamento de ruído, 26h",loja:"Shopee",preco:59.98,era:157.84,nota:"",url:"https://shopee.com.br/product/1339065761/23099191124?utm_medium=affiliates&utm_source=an_18369900793&utm_content=bembarato----"},
- {e:"🧄",img:"img/processador.svg",cat:["cozinha"],nome:"Mini processador 250ml — pica alho, cebola e temperos",loja:"Shopee",preco:22.99,era:null,nota:"",url:"https://shopee.com.br/product/1003085235/18996959926?utm_medium=affiliates&utm_source=an_18369900793&utm_content=bembarato----"},
- {e:"🧽",img:"img/escova.svg",cat:["cozinha","casa"],nome:"Escova de limpeza multiuso com dispenser de sabão",loja:"Shopee",preco:10.00,era:null,nota:"Nota 4,9 — mais de 30 mil vendidos.",url:"https://shopee.com.br/product/1252070618/22798000771?utm_medium=affiliates&utm_source=an_18369900793&utm_content=bembarato----"},
- {e:"💤",img:"img/touca.svg",cat:["beleza"],nome:"Kit 2 Toucas de Cetim Feminina Anti-Frizz — dormir sem frizz",loja:"Mercado Livre",preco:32.90,era:null,nota:"",url:"https://produto.mercadolivre.com.br/MLB-8233234568-kit-2-toucas-cetim-feminina-dormir-anti-frizz-faixa-rosa-_JM?matt_word=gosteicomprei&matt_tool=97111708"},
- {e:"🎧",img:"img/soundcore.svg",cat:["tech"],nome:"Fone Bluetooth soundcore P30i (Anker) — cancelamento de ruído",loja:"Mercado Livre",preco:209.00,era:null,nota:"Ou 6x de R$ 34,83.",url:"https://www.mercadolivre.com.br/fone-de-ouvido-bluetooth-54-soundcore-p30i-da-anker-cancelamento-de-ruido-adaptativo-graves-poderosos-45h-de-reproducao-estojo-2-em-1-com-suporte-para-celular-ip54-fone-sem-fio-tws-preto/p/MLB38176139?matt_word=gosteicomprei&matt_tool=97111708"},
- {e:"⌚",img:"img/smartwatch.svg",cat:["tech"],nome:"Smartwatch QCY GT S8 Bluetooth — corrida e treinos, IPX8",loja:"Shopee",preco:219.00,era:347.62,nota:"",url:"https://shopee.com.br/product/1790623928/58209068164?utm_medium=affiliates&utm_source=an_18369900793&utm_content=bembarato----"}
+ {e:"🧽",img:"img/escova.svg",cat:["cozinha","casa"],nome:"Escova de limpeza multiuso com dispenser de sabão",loja:"Shopee",preco:10.00,era:null,nota:"Baratinho quebra-galho pra louça, tênis e cantinhos.",url:"https://shopee.com.br/product/1252070618/22798000771?utm_medium=affiliates&utm_source=an_18369900793&utm_content=bembarato----"},
+ {e:"🧄",img:"img/processador.svg",cat:["cozinha"],nome:"Mini processador 250ml sem fio — pica alho, cebola e temperos",loja:"Shopee",preco:22.99,era:null,nota:"Recarregável USB. Confira a cor/variação no anúncio.",url:"https://shopee.com.br/product/1003085235/18996959926?utm_medium=affiliates&utm_source=an_18369900793&utm_content=bembarato----"},
+ {e:"💤",img:"img/touca.svg",cat:["beleza"],nome:"Kit 2 Toucas de Cetim Feminina Anti-Frizz — dormir sem frizz",loja:"Mercado Livre",preco:32.90,era:null,nota:"Beleza acessível pro dia a dia.",url:"https://produto.mercadolivre.com.br/MLB-8233234568-kit-2-toucas-cetim-feminina-dormir-anti-frizz-faixa-rosa-_JM?matt_word=gosteicomprei&matt_tool=97111708"},
+ {e:"🍳",img:"img/utensilios.svg",cat:["cozinha"],nome:"Kit 12 utensílios de cozinha em silicone e bambu",loja:"Shopee",preco:33.95,era:99.00,nota:"Não risca panela antiaderente. Confira a cor no anúncio.",url:"https://shopee.com.br/product/1005980154/19297921250?utm_medium=affiliates&utm_source=an_18369900793&utm_content=bembarato----"},
+ {e:"🪣",img:"img/mop.svg",cat:["casa"],nome:"Mop giratório 360° com balde 8L, cesto inox e 2 refis",loja:"Shopee",preco:51.99,era:129.96,nota:"Torce o pano sem molhar a mão.",url:"https://shopee.com.br/product/1265262682/52322302899?utm_medium=affiliates&utm_source=an_18369900793&utm_content=bembarato----"},
+ {e:"🎧",img:"img/fone-inova.svg",cat:["tech"],nome:"Fone Bluetooth INOVA dobrável — cancelamento de ruído, 26h",loja:"Shopee",preco:59.98,era:null,nota:"Confira a cor/variação no anúncio.",url:"https://shopee.com.br/product/1339065761/23099191124?utm_medium=affiliates&utm_source=an_18369900793&utm_content=bembarato----"},
+ {e:"🌀",img:"img/ventilador.svg",cat:["casa"],nome:"Ventilador de mesa Mondial Super Power 30cm, 3 velocidades",loja:"Shopee",preco:126.26,era:132.90,nota:"Confira a voltagem (127V ou 220V) no anúncio.",url:"https://shopee.com.br/product/1929663743/58219335980?utm_medium=affiliates&utm_source=an_18369900793&utm_content=bembarato----"},
+ {e:"🍟",img:"img/airfryer.svg",cat:["cozinha"],nome:"Air Fryer Britânia 4,2L Dura Mais 1500W BFR38",loja:"Shopee",preco:199.41,era:null,nota:"O item mais caro da vitrine — confira a voltagem no anúncio.",url:"https://shopee.com.br/product/811879342/20199206047?utm_medium=affiliates&utm_source=an_18369900793&utm_content=bembarato----"}
 ];
 var tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){tg.ready();tg.expand();}
