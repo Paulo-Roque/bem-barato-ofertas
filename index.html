@@ -32,9 +32,12 @@ header p{font-size:14px;opacity:.95;margin-top:4px}
 .preco{font-size:22px;font-weight:900;color:var(--ok);letter-spacing:-.5px}
 .nota{font-size:11.5px;color:var(--mut);margin-top:4px;line-height:1.35}
 .btn{margin-top:auto;padding-top:12px}
-.btn a{display:block;text-align:center;background:linear-gradient(135deg,#e8590c,#f08c00);color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:12px;border-radius:12px}
+.btn a{display:block;text-align:center;background:linear-gradient(135deg,#00d65a,#00a83e 55%,#007a2e);color:#fff;text-decoration:none;font-weight:900;font-size:16px;letter-spacing:.2px;padding:13px;border-radius:12px;border:1px solid #00c853;box-shadow:0 5px 16px rgba(0,168,62,.45),inset 0 1px 0 rgba(255,255,255,.4);text-shadow:0 1px 2px rgba(0,80,30,.35);animation:pulsoVerde 1.8s ease-in-out infinite;transition:transform .12s ease}
+.btn a:active{transform:scale(.97)}
+@keyframes pulsoVerde{0%,100%{box-shadow:0 5px 16px rgba(0,168,62,.40),inset 0 1px 0 rgba(255,255,255,.4)}50%{box-shadow:0 5px 24px rgba(0,214,90,.75),inset 0 1px 0 rgba(255,255,255,.5)}}
+@media (prefers-reduced-motion:reduce){.btn a{animation:none}}
 .vazio{grid-column:1/-1;text-align:center;color:var(--mut);padding:36px 10px;font-size:15px;line-height:1.55}
-.vazio a{color:var(--acc);font-weight:800;text-decoration:none}
+.vazio a{color:#009e3a;font-weight:900;text-decoration:none}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:22px 24px 0;line-height:1.5}
 footer a{color:var(--acc);font-weight:700;text-decoration:none}
 </style>
@@ -120,7 +123,7 @@ function render(){
       +(o.prefixo?'<div class="nota">'+o.prefixo+'</div>':'')
       +'<div class="preco">'+brl(o.preco)+'</div>'
       +(o.nota?'<div class="nota">'+o.nota+'</div>':'')
-      +'<div class="btn"><a href="'+o.url+'" target="_blank" rel="noopener">👉 Pegar oferta</a></div></article>';
+      +'<div class="btn"><a href="'+o.url+'" target="_blank" rel="noopener">💰 Pegar oferta</a></div></article>';
   }).join("");
   // dentro do Telegram, abrir o link da loja fora do mini-app
   if(tg&&tg.openLink){
