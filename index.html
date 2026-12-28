@@ -12,8 +12,10 @@ body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg)
 header{background:linear-gradient(135deg,#e8590c,#f08c00);color:#fff;padding:22px 18px 18px;border-radius:0 0 22px 22px}
 header h1{font-size:27px;letter-spacing:-.5px}
 header p{font-size:14px;opacity:.95;margin-top:4px}
-.busca{margin:14px 14px 0}
-.busca input{width:100%;padding:13px 16px;border:2px solid #f3d9b8;border-radius:14px;font-size:16px;background:var(--card);color:var(--txt);outline:none}
+.busca{position:relative;margin:14px 14px 0}
+.busca .lupa{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:19px;line-height:1;pointer-events:none}
+.busca input{width:100%;padding:14px 16px 14px 46px;border:2px solid #f3d9b8;border-radius:14px;font-size:16px;background:var(--card);color:var(--txt);outline:none}
+.busca input:focus{border-color:var(--acc2);box-shadow:0 0 0 3px rgba(240,140,0,.16)}
 .filtros{display:flex;gap:8px;padding:14px;overflow-x:auto;scrollbar-width:none}
 .filtros::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:2px solid #f3d9b8;background:var(--card);color:var(--txt);padding:9px 15px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
@@ -31,7 +33,8 @@ header p{font-size:14px;opacity:.95;margin-top:4px}
 .nota{font-size:11.5px;color:var(--mut);margin-top:4px;line-height:1.35}
 .btn{margin-top:auto;padding-top:12px}
 .btn a{display:block;text-align:center;background:linear-gradient(135deg,#e8590c,#f08c00);color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:12px;border-radius:12px}
-.vazio{grid-column:1/-1;text-align:center;color:var(--mut);padding:36px 10px;font-size:15px}
+.vazio{grid-column:1/-1;text-align:center;color:var(--mut);padding:36px 10px;font-size:15px;line-height:1.55}
+.vazio a{color:var(--acc);font-weight:800;text-decoration:none}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:22px 24px 0;line-height:1.5}
 footer a{color:var(--acc);font-weight:700;text-decoration:none}
 </style>
@@ -42,7 +45,7 @@ footer a{color:var(--acc);font-weight:700;text-decoration:none}
   <p>Achadinhos baratos de verdade, todo dia 🔥</p>
 </header>
 
-<div class="busca"><input id="q" type="search" placeholder="🔍 Buscar achadinho... (ex.: fone, cozinha)"></div>
+<div class="busca"><span class="lupa" aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Buscar produto..." aria-label="Buscar produto" autocomplete="off"></div>
 
 <div class="filtros" id="filtros">
   <button class="chip on" data-f="tudo">🔥 Tudo</button>
@@ -94,15 +97,21 @@ var tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){tg.ready();tg.expand();}
 function brl(v){return "R$ "+v.toFixed(2).replace(".",",");}
 var filtro="tudo";
+var CATEGORIAS={cozinha:"cozinha",beleza:"beleza cuidados pessoais",casa:"casa",tech:"eletrônicos eletronicos tecnologia",baratinho:"abaixo de 50 baratinho"};
+function normalizar(s){
+  return (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+}
 function render(){
-  var q=document.getElementById("q").value.toLowerCase().trim();
+  var termos=normalizar(document.getElementById("q").value).split(/\s+/).filter(Boolean);
   var sel=OFERTAS.filter(function(o){
     var okF=filtro==="tudo"||(filtro==="baratinho"?o.preco<50:o.cat.indexOf(filtro)>=0);
-    var okQ=!q||(o.nome+" "+o.loja+" "+o.cat.join(" ")).toLowerCase().indexOf(q)>=0;
+    var categorias=o.cat.map(function(c){return CATEGORIAS[c]||c;}).join(" ");
+    var texto=normalizar(o.nome+" "+categorias+" "+o.loja);
+    var okQ=termos.every(function(termo){return texto.indexOf(termo)>=0;});
     return okF&&okQ;
   });
   var g=document.getElementById("grade");
-  if(!sel.length){g.innerHTML='<div class="vazio">Nenhum achadinho aqui 😕<br>Toca em 🔥 Tudo pra ver todas as ofertas.</div>';return;}
+  if(!sel.length){g.innerHTML='<div class="vazio">Não achou? Me chama no Telegram que eu procuro pra você 😊<br><a href="https://t.me/bembarato_ofertas" target="_blank" rel="noopener">👉 t.me/bembarato_ofertas</a></div>';return;}
   g.innerHTML=sel.map(function(o){
     var off=o.era?Math.round((1-o.preco/o.era)*100):0;
     return '<article class="card"><div class="foto"><img src="'+o.img+'" alt="'+o.nome+'" loading="lazy" onerror="this.parentNode.outerHTML=\'<div class=&quot;emoji&quot;>'+o.e+'</div>\'">'+(off?'<span class="off">-'+off+'%</span>':'')+'</div>'
